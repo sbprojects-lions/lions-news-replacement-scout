@@ -8,7 +8,7 @@
 <header><div class="brand"><span class="brand-icon">SB</span><div><strong>Silver<span>&amp;</span>Blues</strong><small>LIONS SCOUT</small></div></div><button id="refresh" class="refresh">↻ <span>Refresh</span></button></header>
 <main>
 <section class="hero"><p class="kicker">SILVERANDBLUES.COM</p><h1>Lions Research Desk</h1><p>News, roster movement &amp; the next man up.</p><span id="connection" role="status" class="connection">Not connected</span></section>
-<nav aria-label="Sections"><button data-tab="news" class="selected">News</button><button data-tab="injuries">Injuries</button><button data-tab="scout">Scout</button><button data-tab="reports">Reports</button><button data-tab="setup">Setup</button></nav>
+<nav aria-label="Sections"><button data-tab="news" class="selected">News</button><button data-tab="injuries">Injuries</button><button data-tab="moves">Roster Moves</button><button data-tab="agents">Free Agents</button><button data-tab="scout">Scout</button><button data-tab="reports">Reports</button><button data-tab="setup">Setup</button></nav>
 <section id="news" class="tab">
 <div class="section-title"><h2>Latest headlines</h2><span id="count" class="sub"></span></div>
 <div class="filters" id="filters"><button data-filter="all" class="selected">All</button><button data-filter="injury">Injuries</button><button data-filter="transaction">Transactions</button><button data-filter="press">Pressers</button><button data-filter="scout">Roster watch</button></div>
@@ -19,11 +19,22 @@
 <section id="injuries" class="tab" hidden>
 <div class="section-title"><h2>Injury report</h2><a href="https://www.detroitlions.com/team/injury-report/" target="_blank" rel="noopener">Official page ↗</a></div>
 <p id="injury-status" class="sub" aria-live="polite"></p><div id="injury-list" class="stack"></div>
-<h3>Injury coverage</h3><div id="injury-news" class="stack"></div>
+<h3>Latest reported injury updates</h3><p class="sub">Media reports and coach comments are not official game designations.</p><div id="injury-news" class="stack"></div><h3>Official injury-related roster moves</h3><div id="injury-moves" class="stack"></div>
 <h3>Transactions</h3><div class="links"><a href="https://www.nfl.com/transactions/" target="_blank" rel="noopener">NFL official wire ↗</a><a href="https://www.detroitlions.com/team/transactions/" target="_blank" rel="noopener">Lions transactions ↗</a><a href="https://www.detroitlions.com/team/roster/" target="_blank" rel="noopener">Lions roster ↗</a></div><div id="transaction-news" class="stack"></div>
 </section>
+<section id="moves" class="tab" hidden>
+<div class="section-title"><h2>Official roster moves</h2><a href="https://www.detroitlions.com/team/transactions/" target="_blank" rel="noopener">Lions official log ↗</a></div>
+<p id="move-status" class="sub" aria-live="polite"></p><label>Filter by player or move<input id="move-filter" placeholder="Name, signed, Reserve/Injured…"></label>
+<div id="move-list" class="stack"></div><div class="links"><a href="https://www.nfl.com/transactions/" target="_blank" rel="noopener">NFL official transaction wire ↗</a><a href="https://www.detroitlions.com/team/roster/" target="_blank" rel="noopener">Official Lions roster ↗</a></div>
+</section>
+<section id="agents" class="tab" hidden>
+<div class="section-title"><h2>Free-agent watch</h2><a href="https://www.sharpfootballanalysis.com/analysis/nfl-free-agents-best-available-players/amp/" target="_blank" rel="noopener">Sharp tracker ↗</a></div>
+<p id="agent-status" class="sub" aria-live="polite"></p><p class="sub">Reported leads, not official availability. Verify current roster status. Restrictions exclude players from automated replacement matching.</p>
+<div class="pair"><label>Position<select id="agent-position"><option value="all">All positions</option></select></label><label>Search player<input id="agent-search" placeholder="Player name"></label></div>
+<p id="stats-status" class="sub" aria-live="polite"></p><div id="agent-list" class="stack"></div>
+</section>
 <section id="scout" class="tab" hidden>
-<h2>Replacement scout</h2><p class="sub">Match a roster need against your candidate watchlist. A match is a research lead, not a confirmed signing option.</p>
+<h2>Replacement scout</h2><p class="sub">Match a roster need against Sharp leads and your own candidate watchlist. A match is a research lead, not a confirmed signing option.</p>
 <form id="need" class="panel">
 <label>Player / roster need<input name="player" required placeholder="e.g. Starting right tackle"></label>
 <div class="pair"><label>Position<select name="position" class="positions"></select></label><label>Role / alignment<input name="role" placeholder="RT, nickel, wide-9…"></label></div>
@@ -33,17 +44,21 @@
 <button class="primary" type="submit">Find matching leads</button>
 </form>
 <div id="matches" class="stack"></div>
-<details class="panel"><summary>Manage candidate watchlist <span id="candidate-count" class="sub"></span></summary>
+<details id="candidate-details" class="panel"><summary>Manage candidate watchlist <span id="candidate-count" class="sub"></span></summary>
 <p class="sub">Start with your own researched players. Record facts and source dates; never infer current availability from a name alone.</p>
 <form id="candidate" class="form">
 <label>Player name<input name="name" required></label><div class="pair"><label>Position<select class="positions" name="position"></select></label><label>Availability status<select name="availability"><option>Unverified</option><option>Free agent (manual check)</option><option>Practice squad (manual check)</option><option>Under contract / unavailable</option></select></label></div>
 <label>Research tags (comma separated)<input name="traits" placeholder="coverage, tackling"></label>
 <label>Role / evidence notes<textarea name="evidence" rows="2" placeholder="Role, recent snaps, metrics, film notes"></textarea></label>
 <label>Evidence URL<input name="source" type="url" placeholder="https://…"></label>
-<label>Evidence checked on<input name="checked" type="date"></label><button class="primary">Add / update candidate</button></form>
+<label>Evidence checked on<input name="checked" type="date"></label>
+<label>Pro Football Reference player URL (optional)<input name="pfrUrl" type="url" placeholder="https://www.pro-football-reference.com/players/…"></label>
+<label>Manually verified PFR key stats (include season)<textarea name="pfrStats" rows="2" placeholder="2025: games, starts, tackles, sacks, etc."></textarea></label>
+<label>PFR stats checked on<input name="pfrChecked" type="date"></label><button class="primary">Add / update candidate</button></form>
 <div id="candidates" class="stack"></div></details>
 </section>
 <section id="reports" class="tab" hidden><div class="section-title"><h2>Scouting archive</h2><button id="export">Export backup</button></div><p class="sub">Saved on this device, not the public site or cloud. Export regularly; import on a different device to transfer your research.</p><label class="import">Import backup<input id="import" type="file" accept="application/json"></label><div id="reports-list" class="stack"></div></section>
-<section id="setup" class="tab" hidden><h2>Connect live data</h2><p class="sub">Deploy the provided Worker on your free Cloudflare account, then paste its public workers.dev address below. No passwords or API keys.</p><form id="setup-form" class="panel"><label>Cloudflare Worker address<input name="api" id="api" type="url" placeholder="https://lions-scout-api.YOUR-NAME.workers.dev" required></label><button class="primary">Connect &amp; refresh</button><p id="setup-status" role="status" class="sub"></p></form><p>To install on iPhone: open this page in Safari → Share → Add to Home Screen → Open as Web App, if offered.</p><button id="reset-api">Disconnect data service</button></section>
+<section id="setup" class="tab" hidden><h2>Connect live data</h2><p class="sub">Live data connects automatically. Use this optional setup page only to change or troubleshoot the connection.</p><form id="setup-form" class="panel"><label>Cloudflare Worker address<input name="api" id="api" type="url" placeholder="https://lions-scout-api.YOUR-NAME.workers.dev" required></label><button class="primary">Connect &amp; refresh</button><p id="setup-status" role="status" class="sub"></p></form><p>To install on iPhone: open this page in Safari → Share → Add to Home Screen → Open as Web App, if offered.</p><button id="reset-api">Restore default connection</button></section>
 </main><footer>Independent football research • Verify before publishing</footer>
 <script src="./app.js" defer></script></body></html>
+
