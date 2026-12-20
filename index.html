@@ -8,7 +8,7 @@
 <header><div class="brand"><span class="brand-icon">SB</span><div><strong>Silver<span>&amp;</span>Blues</strong><small>LIONS SCOUT</small></div></div><button id="refresh" class="refresh">↻ <span>Refresh</span></button></header>
 <main>
 <section class="hero"><p class="kicker">SILVERANDBLUES.COM</p><h1>Lions Research Desk</h1><p>News, roster movement &amp; the next man up.</p><span id="connection" role="status" class="connection">Not connected</span></section>
-<nav aria-label="Sections"><button data-tab="news" class="selected">News</button><button data-tab="injuries">Injuries</button><button data-tab="moves">Roster Moves</button><button data-tab="agents">Free Agents</button><button data-tab="scout">Scout</button><button data-tab="reports">Reports</button><button data-tab="setup">Setup</button></nav>
+<nav aria-label="Sections"><button data-tab="news" class="selected">News</button><button data-tab="injuries">Injuries</button><button data-tab="moves">Roster Moves</button><button data-tab="agents">Free Agents</button><button data-tab="scout">Scout</button><button data-tab="draft">Draft Watch</button><button data-tab="reports">Reports</button><button data-tab="setup">Setup</button></nav>
 <section id="news" class="tab">
 <div class="section-title"><h2>Latest headlines</h2><span id="count" class="sub"></span></div>
 <div class="filters" id="filters"><button data-filter="all" class="selected">All</button><button data-filter="injury">Injuries</button><button data-filter="transaction">Transactions</button><button data-filter="press">Pressers</button><button data-filter="scout">Roster watch</button></div>
@@ -57,8 +57,31 @@
 <label>PFR stats checked on<input name="pfrChecked" type="date"></label><button class="primary">Add / update candidate</button></form>
 <div id="candidates" class="stack"></div></details>
 </section>
+<section id="draft" class="tab" hidden>
+  <div class="section-title draft-heading"><h2>2027 Draft Watch</h2><span id="draft-reviewed" class="sub"></span></div>
+  <p class="sub" id="draft-context">Loading the draft board…</p>
+  <div id="draft-priorities" class="draft-priorities"></div>
+  <div class="section-title"><h3>Projected roster needs</h3><button id="draft-jump" type="button">View prospects</button></div>
+  <div id="draft-needs" class="draft-needs"></div>
+  <details class="panel draft-method"><summary>How we identify a Lions fit</summary><div id="draft-habits" class="draft-habits"></div><p class="sub">Historic examples, not a claim to know Detroit's internal evaluations. On-field fit is a research hypothesis; interviews, health and special teams are separate checks.</p></details>
+  <div id="draft-prospect-heading" class="section-title"><h3>Prospects to scout</h3><button id="draft-export" type="button" disabled>Export shortlist</button></div>
+  <div class="panel draft-controls">
+    <label>Position<select id="draft-position"><option value="all">All positions</option></select></label>
+    <label>Search<input id="draft-search" type="search" placeholder="Prospect or school" autocomplete="off"></label>
+    <label>Planning range<select id="draft-window"><option value="all">All rounds</option><option value="early">Round 1 possibilities</option><option value="middle">Rounds 2–3 possibilities</option><option value="later">Round 4+ possibilities</option></select></label>
+    <label class="checkline"><input id="draft-only-saved" type="checkbox"> My shortlist</label>
+  </div>
+  <p id="draft-count" class="sub" aria-live="polite"></p>
+  <p class="sub">Projected ranges are planning estimates, not confirmed pick availability. College plans and eligibility must be checked before publishing. Shortlist and notes are stored on this device only.</p>
+  <div id="draft-prospects" class="draft-prospects"></div>
+  <p id="draft-status" class="sub" role="status"></p>
+  <details class="panel"><summary>Roster and draft research sources</summary><div class="links" id="draft-sources"></div></details>
+</section>
 <section id="reports" class="tab" hidden><div class="section-title"><h2>Scouting archive</h2><button id="export">Export backup</button></div><p class="sub">Saved on this device, not the public site or cloud. Export regularly; import on a different device to transfer your research.</p><label class="import">Import backup<input id="import" type="file" accept="application/json"></label><div id="reports-list" class="stack"></div></section>
 <section id="setup" class="tab" hidden><h2>Connect live data</h2><p class="sub">Live data connects automatically. Use this optional setup page only to change or troubleshoot the connection.</p><form id="setup-form" class="panel"><label>Cloudflare Worker address<input name="api" id="api" type="url" placeholder="https://lions-scout-api.YOUR-NAME.workers.dev" required></label><button class="primary">Connect &amp; refresh</button><p id="setup-status" role="status" class="sub"></p></form><p>To install on iPhone: open this page in Safari → Share → Add to Home Screen → Open as Web App, if offered.</p><button id="reset-api">Restore default connection</button></section>
 </main><footer>Independent football research • Verify before publishing</footer>
-<script src="./app.js" defer></script></body></html>
+<script src="./app.js" defer></script>
+<script src="./draft-data.js" defer></script>
+<script src="./draft-watch.js" defer></script></body></html>
+
 
