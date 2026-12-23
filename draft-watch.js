@@ -17,6 +17,21 @@
  try{const read=JSON.parse(localStorage.getItem(STORE)||"{}");if(read&&typeof read==="object"&&!Array.isArray(read)){for(const [id,s] of Object.entries(read)){if(s&&typeof s==="object")saved[id]={shortlisted:s.shortlisted===true,notes:typeof s.notes==="string"?s.notes.slice(0,8000):""};}}}catch{}
  function persist(){try{localStorage.setItem(STORE,JSON.stringify(saved));return true;}catch{by("draft-status").textContent="Device storage unavailable. Export your shortlist before closing this page.";return false;}}
  const isSaved=id=>saved[id]?.shortlisted===true;
+ const noteChange=id=>document.dispatchEvent(new CustomEvent("sb-draft-notes",{detail:{id}}));
+ window.SB_DRAFT_NOTES={
+   get:id=>({shortlisted:saved[id]?.shortlisted===true,notes:saved[id]?.notes||""}),
+   all:()=>Object.fromEntries(Object.entries(saved).map(([id,v])=>[id,{...v}])),
+   set:(id,note)=>{
+     const state=saved[id]||(saved[id]={shortlisted:false,notes:""});
+     state.notes=String(note).slice(0,8000);
+     const ok=persist();
+     if(prospectsBy.has(id)){
+       const t=[...root.querySelectorAll("[data-draft-note]")].find(e=>e.dataset.draftNote===id);
+       if(t){t.value=state.notes;t.closest(".draft-notes").querySelector("summary").textContent="My film / scouting notes"+(state.notes&&ok?" · saved":"");}
+     }
+     noteChange(id);return ok;
+   }
+ };
  function matchWindow(p,w){
   if(w==="all")return true;
   const nums=(p.window.match(/\d+/g)||[]).map(Number);
@@ -80,6 +95,7 @@
   const status=t.closest(".draft-notes").querySelector(".draft-note-status");
   const ok=persist();status.textContent=ok?"Notes saved on this device.":"Could not save notes; export before closing.";
   t.closest(".draft-notes").querySelector("summary").textContent="My film / scouting notes"+(s.notes&&ok?" · saved":"");
+  noteChange(t.dataset.draftNote);
  });
  by("draft-export").addEventListener("click",()=>{
   const shortlist=data.prospects.filter(p=>isSaved(p.id));if(!shortlist.length)return;
@@ -89,3 +105,4 @@
  });
  renderProspects();
 })();
+

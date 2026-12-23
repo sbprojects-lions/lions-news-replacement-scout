@@ -60,6 +60,26 @@
 <section id="draft" class="tab" hidden>
   <div class="section-title draft-heading"><h2>2027 Draft Watch</h2><span id="draft-reviewed" class="sub"></span></div>
   <p class="sub" id="draft-context">Loading the draft board…</p>
+  <section class="panel consensus-panel" aria-labelledby="consensus-heading">
+    <div class="section-title draft-heading"><h3 id="consensus-heading">Consensus big board</h3><button type="button" id="consensus-refresh">↻ Refresh rankings</button></div>
+    <p class="sub">Ultimate Big Board · 2027 NFL consensus · Source-covered prospects only. These are external aggregate rankings, not Lions grades or draft predictions.</p>
+    <div class="links consensus-links"><a href="https://ultimatebigboard.com/nfl/2027/big-board/" target="_blank" rel="noopener noreferrer">Ultimate Big Board ↗</a><a href="https://ultimatebigboard.com/nfl/2027/methodology/" target="_blank" rel="noopener noreferrer">Methodology ↗</a><a href="https://www.nflmockdraftdatabase.com/big-boards/2027/consensus-big-board-2027" target="_blank" rel="noopener noreferrer">NFL Mock Draft Database ↗</a></div>
+    <p id="consensus-status" class="sub" role="status">Open Draft Watch to load current rankings.</p>
+    <details class="consensus-import"><summary>Import source CSV if live retrieval is unavailable</summary><p class="sub">Download the latest source CSV, then select it here. It stays in this browser.</p><a href="https://ultimatebigboard.com/board-export.php?league=nfl&amp;year=2027" target="_blank" rel="noopener noreferrer">Download current CSV ↗</a><label>Choose ranking CSV<input type="file" id="consensus-import" accept=".csv,text/csv"></label></details>
+    <div class="consensus-controls"><label>Search<input id="consensus-search" type="search" placeholder="Player or school" autocomplete="off"></label><label>Position<select id="consensus-position"><option value="all">All positions</option></select></label><label class="consensus-check"><input type="checkbox" id="consensus-needs"> Lions projected needs</label><label class="consensus-check"><input type="checkbox" id="consensus-noted"> With saved notes</label></div>
+    <p class="sub" id="consensus-count" aria-live="polite"></p>
+    <div id="consensus-list" class="consensus-list"></div>
+    <button type="button" id="consensus-more" hidden>Show more prospects</button>
+  </section>
+  <section class="panel consensus-panel" aria-labelledby="notebook-heading">
+    <div class="section-title draft-heading"><h3 id="notebook-heading">My prospect notebook</h3><button type="button" id="notebook-export">Export notes</button></div>
+    <p class="sub">Notes auto-save on this device and browser. Notes on the original Lions-fit prospects are shared with the scouting cards below. Export a backup before clearing site data or switching devices.</p>
+    <div class="consensus-controls"><label>Find a prospect<select id="notebook-player"><option value="">Choose a prospect…</option></select></label><label>Local scouting notes<textarea id="notebook-note" rows="5" maxlength="8000" disabled placeholder="Select a prospect to record film, strengths, concerns, grade, or sources."></textarea></label></div>
+    <p class="sub" id="notebook-status" role="status"></p>
+    <details><summary>Add another prospect</summary><form id="notebook-add" class="consensus-controls"><label>Player name<input id="notebook-name" required maxlength="100"></label><label>School<input id="notebook-school" required maxlength="100"></label><label>Position<input id="notebook-pos" required maxlength="20" placeholder="e.g. EDGE"></label><button type="submit">Add prospect</button></form></details>
+    <div id="notebook-saved" class="notebook-saved"></div>
+  </section>
+
   <div id="draft-priorities" class="draft-priorities"></div>
   <div class="section-title"><h3>Projected roster needs</h3><button id="draft-jump" type="button">View prospects</button></div>
   <div id="draft-needs" class="draft-needs"></div>
@@ -79,9 +99,11 @@
 </section>
 <section id="reports" class="tab" hidden><div class="section-title"><h2>Scouting archive</h2><button id="export">Export backup</button></div><p class="sub">Saved on this device, not the public site or cloud. Export regularly; import on a different device to transfer your research.</p><label class="import">Import backup<input id="import" type="file" accept="application/json"></label><div id="reports-list" class="stack"></div></section>
 <section id="setup" class="tab" hidden><h2>Connect live data</h2><p class="sub">Live data connects automatically. Use this optional setup page only to change or troubleshoot the connection.</p><form id="setup-form" class="panel"><label>Cloudflare Worker address<input name="api" id="api" type="url" placeholder="https://lions-scout-api.YOUR-NAME.workers.dev" required></label><button class="primary">Connect &amp; refresh</button><p id="setup-status" role="status" class="sub"></p></form><p>To install on iPhone: open this page in Safari → Share → Add to Home Screen → Open as Web App, if offered.</p><button id="reset-api">Restore default connection</button></section>
-</main><footer>Independent football research • Verify before publishing</footer>
+</main><footer>Independent football research • Verify before publishing • v5.0</footer>
 <script src="./app.js" defer></script>
 <script src="./draft-data.js" defer></script>
-<script src="./draft-watch.js" defer></script></body></html>
+<script src="./draft-watch.js" defer></script>
+<script src="./draft-consensus.js" defer></script></body></html>
+
 
 
