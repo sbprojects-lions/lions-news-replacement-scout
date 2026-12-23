@@ -8,7 +8,7 @@
 <header><div class="brand"><span class="brand-icon">SB</span><div><strong>Silver<span>&amp;</span>Blues</strong><small>LIONS SCOUT</small></div></div><button id="refresh" class="refresh">↻ <span>Refresh</span></button></header>
 <main>
 <section class="hero"><p class="kicker">SILVERANDBLUES.COM</p><h1>Lions Research Desk</h1><p>News, roster movement &amp; the next man up.</p><span id="connection" role="status" class="connection">Not connected</span></section>
-<nav aria-label="Sections"><button data-tab="news" class="selected">News</button><button data-tab="injuries">Injuries</button><button data-tab="moves">Roster Moves</button><button data-tab="agents">Free Agents</button><button data-tab="scout">Scout</button><button data-tab="draft">Draft Watch</button><button data-tab="reports">Reports</button><button data-tab="setup">Setup</button></nav>
+<nav aria-label="Sections"><button data-tab="news" class="selected">News</button><button data-tab="injuries">Injuries</button><button data-tab="moves">Roster Moves</button><button data-tab="agents">Free Agents</button><button data-tab="scout">Scout</button><button data-tab="draft">Draft Watch</button><button data-tab="opponent">Opponent Scout</button><button data-tab="reports">Reports</button><button data-tab="setup">Setup</button></nav>
 <section id="news" class="tab">
 <div class="section-title"><h2>Latest headlines</h2><span id="count" class="sub"></span></div>
 <div class="filters" id="filters"><button data-filter="all" class="selected">All</button><button data-filter="injury">Injuries</button><button data-filter="transaction">Transactions</button><button data-filter="press">Pressers</button><button data-filter="scout">Roster watch</button></div>
@@ -97,13 +97,21 @@
   <p id="draft-status" class="sub" role="status"></p>
   <details class="panel"><summary>Roster and draft research sources</summary><div class="links" id="draft-sources"></div></details>
 </section>
+<section id="opponent" class="tab" hidden>
+  <div class="section-title draft-heading"><h2>Opponent scouting report</h2><button type="button" id="opponent-refresh">↻ Refresh report</button></div>
+  <p id="opponent-status" class="sub" role="status">Open Opponent Scout to retrieve the next matchup.</p>
+  <div id="opponent-content" aria-live="polite"></div>
+  <div class="panel opponent-source"><h3>Research sources</h3><div class="links"><a href="https://www.detroitlions.com/schedule/" target="_blank" rel="noopener noreferrer">Official Lions schedule ↗</a><a href="https://github.com/nflverse/nflverse-data/releases/tag/schedules" target="_blank" rel="noopener noreferrer">nflverse schedules ↗</a><a href="https://nflreadr.nflverse.com/reference/load_team_stats.html" target="_blank" rel="noopener noreferrer">Team stats ↗</a><a href="https://nflreadr.nflverse.com/reference/load_player_stats.html" target="_blank" rel="noopener noreferrer">Player stats ↗</a><a href="https://nflreadr.nflverse.com/reference/load_rosters.html" target="_blank" rel="noopener noreferrer">Rosters ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></div><p class="sub">Data: nflverse (schedule maintained by Lee Sharpe); calculated summaries and score projection: Silver &amp; Blues. Schedule coverage: published regular/postseason games. Verify kickoff and game-day availability against official team sources.</p></div>
+</section>
 <section id="reports" class="tab" hidden><div class="section-title"><h2>Scouting archive</h2><button id="export">Export backup</button></div><p class="sub">Saved on this device, not the public site or cloud. Export regularly; import on a different device to transfer your research.</p><label class="import">Import backup<input id="import" type="file" accept="application/json"></label><div id="reports-list" class="stack"></div></section>
 <section id="setup" class="tab" hidden><h2>Connect live data</h2><p class="sub">Live data connects automatically. Use this optional setup page only to change or troubleshoot the connection.</p><form id="setup-form" class="panel"><label>Cloudflare Worker address<input name="api" id="api" type="url" placeholder="https://lions-scout-api.YOUR-NAME.workers.dev" required></label><button class="primary">Connect &amp; refresh</button><p id="setup-status" role="status" class="sub"></p></form><p>To install on iPhone: open this page in Safari → Share → Add to Home Screen → Open as Web App, if offered.</p><button id="reset-api">Restore default connection</button></section>
-</main><footer>Independent football research • Verify before publishing • v5.0</footer>
+</main><footer>Independent football research • Verify before publishing • v6.0</footer>
 <script src="./app.js" defer></script>
 <script src="./draft-data.js" defer></script>
 <script src="./draft-watch.js" defer></script>
-<script src="./draft-consensus.js" defer></script></body></html>
+<script src="./draft-consensus.js" defer></script>
+<script src="./opponent-scout.js" defer></script></body></html>
+
 
 
 
